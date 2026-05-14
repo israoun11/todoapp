@@ -1,38 +1,154 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  --main-pink: #ffafbd;
+  --main-purple: #ffc3a0;
+  --accent-color: #6c5ce7;
+  --glass-white: rgba(255, 255, 255, 0.85);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #ffafbd, #ffc3a0, #a18cd1, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite; 
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.App {
+  background: var(--glass-white);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  width: 400px;
+  animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive; /* خط فني جميل */
+  font-size: 3.5rem;
+  color: #ff6b81;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+}
+
+/* ستايل الـ Input بشكل جديد */
+.input {
+  display: flex;
+  background: white;
+  padding: 8px;
+  border-radius: 50px;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+  border: 2px solid transparent;
+  transition: 0.3s;
+}
+
+.input:focus-within {
+  border-color: #ffafbd;
+}
+
+.input input {
+  border: none;
+  background: transparent;
+  padding: 10px 20px;
+  flex: 1;
+  outline: none;
+  font-size: 1rem;
+  color: #7d5a5a;
+}
+
+.input button {
+  background: linear-gradient(to right, #ff9a9e 0%, #fecfef 100%);
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
   color: white;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.4s;
 }
 
-.App-link {
-  color: #61dafb;
+.input button:hover {
+  transform: rotate(90deg) scale(1.1);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+
+.todolist {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.todo {
+  background: white;
+  padding: 15px 20px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.todo::before { 
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: #ffafbd;
+  transition: 0.3s;
+}
+
+.todo:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.todo:hover::before {
+  width: 6px;
+}
+
+.todo h3 {
+  margin: 0;
+  font-weight: 400;
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.trash {
+  background: #fff0f0;
+  color: #ff7675;
+  border: none;
+  padding: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.trash:hover {
+  background: #ff7675;
+  color: white;
 }
